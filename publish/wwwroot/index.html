@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citrine Enterprise Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- ========== AUTH SECTION ========== -->
+        <section id="auth-section" class="auth-section">
+            <div class="auth-card glass-card">
+                <div class="brand-header">
+                    <img src="citrine-logo.png" alt="Citrine Logo" style="height: 110px; max-width: 100%; object-fit: contain; margin-bottom: 15px;" />
+                    <p class="subtitle">Enterprise Workforce Platform</p>
+                </div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter username" required />
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required />
+                    </div>
+                    <p id="login-error" class="error-msg"></p>
+                    <button type="submit" class="btn primary-btn btn-glow">Sign In</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========== DASHBOARD SECTION ========== -->
+        <section id="dashboard-section" class="dashboard-section hidden">
+
+            <!-- Top Bar -->
+            <header class="topbar-header glass-card">
+                <div class="header-left">
+                    <img src="citrine-logo.png" alt="Citrine Logo" style="height: 55px; margin-right: 15px; margin-top: 5px; margin-bottom: 5px;" />
+                </div>
+                <div class="header-right">
+                    <button id="nav-directory-btn" class="btn secondary-btn hidden" style="margin-right: 15px;">Company Directory</button>
+                    <button id="nav-dashboard-btn" class="btn secondary-btn hidden" style="margin-right: 15px;">Dashboard</button>
+                    <div class="user-profile">
+                        <div class="avatar" id="user-avatar">U</div>
+                        <div class="user-info">
+                            <span class="user-name" id="profile-name">Citrine User</span>
+                            <span class="user-role" id="profile-role">Employee</span>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="btn secondary-btn">Sign Out</button>
+                </div>
+            </header>
+
+            <!-- ========== DASHBOARD BODY (Sidebar + Content) ========== -->
+            <div class="dashboard-body">
+                
+                <!-- SIDEBAR NAVIGATION -->
+                <aside id="sidebar-nav" class="sidebar glass-card hidden">
+                    <div id="sidebar-links-container" style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 10px; flex: 1;">
+                        <!-- Injected by JS -->
+                    </div>
+                </aside>
+
+                <!-- MAIN CONTENT AREA -->
+                <main id="main-content" class="main-content">
+                    
+                    <!-- ========== ADMIN DASHBOARD VIEW ========== -->
+                    <div id="admin-grid" class="dashboard-grid page-view hidden">
+                        
+                <!-- Stats Cards Row -->
+                <div class="stats-row">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon pulse-blue">👥</div>
+                        <div class="stat-content">
+                            <h3>Total Employees</h3>
+                            <div class="stat-value" id="stat-employees">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon pulse-green">⚡</div>
+                        <div class="stat-content">
+                            <h3>Active Today</h3>
+                            <div class="stat-value" id="stat-active">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon pulse-orange">📅</div>
+                        <div class="stat-content">
+                            <h3>On Leave Today</h3>
+                            <div class="stat-value" id="stat-leaves">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Columns -->
+                <div class="content-columns">
+                    
+                    <!-- Left: Employee List & Notification Sender -->
+                    <div class="column-left">
+                        <div class="glass-card" style="margin-bottom: 20px;">
+                            <div class="card-header">
+                                <h3>Employees</h3>
+                                <button id="show-add-employee-modal-btn" class="btn primary-btn" style="width: auto; padding: 6px 12px; font-size: 0.8rem;">+ Add Staff</button>
+                            </div>
+                            <div class="search-bar">
+                                <input type="text" id="employee-search" placeholder="Search employees..." />
+                            </div>
+                            <div class="employee-list" id="employee-list-container" style="max-height: 400px; overflow-y: auto;">
+                                <div class="loading">Loading staff list...</div>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Holidays Panel -->
+                        <div class="glass-card" style="margin-bottom: 20px;">
+                            <div class="card-header">
+                                <h3>Upcoming Holidays</h3>
+                            </div>
+                            <div class="holidays-list" id="admin-holidays-container" style="max-height: 250px; overflow-y: auto;">
+                                <div class="loading">Loading holidays...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle: Telemetry Live Map and Activity -->
+                    <div class="column-middle">
+                        <div class="glass-card" style="margin-bottom: 20px; display: flex; flex-direction: column;">
+                            <div class="card-header">
+                                <h3>Live Telemetry Portal</h3>
+                                <div class="live-indicator">
+                                    <span class="blink-dot"></span>
+                                    <span>Live tracking active</span>
+                                </div>
+                            </div>
+                            <div class="map-container" id="map"></div>
+                        </div>
+
+                        <!-- Today's Attendance Logs Panel -->
+                        <div class="checkins-panel glass-card">
+                            <div class="card-header" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px;">
+                                <h3>Today's Activity</h3>
+                            </div>
+                            <div class="checkins-list" id="checkins-container" style="max-height: 350px; overflow-y: auto;">
+                                <div class="loading">Loading logs...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Actions & Activity logs -->
+                    <div class="column-right">
+                        
+                        <!-- Leave Requests Panel -->
+                        <div class="leaves-panel glass-card">
+                            <div class="card-header">
+                                <h3>Leave Requests</h3>
+                            </div>
+                            <div class="leaves-list" id="leaves-container" style="max-height: 350px; overflow-y: auto; padding-right: 5px;">
+                                <div class="loading">Loading requests...</div>
+                            </div>
+                        </div>
+
+                        <!-- Leave Calendar Panel -->
+                        <div class="calendar-panel glass-card" style="margin-top: 20px;">
+                            <div class="card-header">
+                                <h3>Leave Calendar</h3>
+                                <div style="display: flex; gap: 10px;">
+                                    <select id="calendar-month-select" class="form-control" style="padding: 4px; font-size: 0.8rem; background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 4px;">
+                                        <!-- Will be populated by JS -->
+                                    </select>
+                                    <button id="refresh-calendar-btn" class="btn secondary-btn" style="padding: 4px 8px; font-size: 0.8rem;">Refresh</button>
+                                </div>
+                            </div>
+                            <div class="calendar-grid" id="calendar-container" style="display: grid; gap: 8px; margin-top: 10px; font-size: 0.85rem; max-height: 350px; overflow-y: auto; padding-right: 5px;">
+                                <div class="loading">Loading calendar...</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ========== MANAGER DASHBOARD VIEW ========== -->
+            <div id="manager-grid" class="dashboard-grid page-view hidden">
+                <div class="content-columns">
+                    <!-- Left: Manager's Team List -->
+                    <div class="column-left glass-card">
+                        <div class="card-header">
+                            <h3>My Team</h3>
+                        </div>
+                        <div class="search-bar">
+                            <input type="text" id="manager-team-search" placeholder="Search team..." />
+                        </div>
+                        <div class="employee-list" id="manager-team-list-container">
+                            <div class="loading">Loading team...</div>
+                        </div>
+                    </div>
+
+                    <!-- Middle: Employee Details (Attendance & Leave Logs) -->
+                    <div class="column-middle glass-card" id="manager-employee-details" style="display: none; flex-direction: column; gap: 20px;">
+                        <div class="card-header" style="padding-bottom: 0;">
+                            <h3 id="manager-selected-emp-name">Employee Details</h3>
+                            <button id="manager-close-details-btn" class="btn secondary-btn" style="width: auto; padding: 4px 8px; font-size: 0.8rem;">Close</button>
+                        </div>
+                        <div style="flex: 1; overflow-y: auto;">
+                            <h4>Attendance Logs (Last 30 Days)</h4>
+                            <div class="checkins-list" id="manager-emp-attendance-container" style="max-height: 200px; margin-bottom: 20px;">
+                                <div class="loading">Loading attendance...</div>
+                            </div>
+                            
+                            <h4>Leave History</h4>
+                            <div class="leaves-list" id="manager-emp-leaves-container" style="max-height: 200px;">
+                                <div class="loading">Loading leaves...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column-middle glass-card" id="manager-employee-details-placeholder" style="display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+                        <p>Select a team member to view their logs.</p>
+                    </div>
+
+                    <!-- Right: Pending Approvals -->
+                    <div class="column-right">
+                        <div class="leaves-panel glass-card" style="height: 100%;">
+                            <div class="card-header">
+                                <h3>Leave Approvals</h3>
+                            </div>
+                            <div class="leaves-list" id="manager-leaves-container">
+                                <div class="loading">Loading requests...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== EMPLOYEE DASHBOARD VIEW ========== -->
+            <div id="employee-grid" class="dashboard-grid page-view hidden">
+                <!-- Top: Employee Profile Banner -->
+                <div class="glass-card" style="grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding: 20px;">
+                    <div class="emp-avatar" id="my-profile-avatar" style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: white;">
+                        U
+                    </div>
+                    <div class="emp-details">
+                        <h2 id="my-profile-name" style="margin: 0 0 5px 0; font-size: 1.5rem; color: var(--text-primary);">Loading...</h2>
+                        <p id="my-profile-email" style="margin: 0 0 5px 0; color: var(--text-secondary);">✉️ ...</p>
+                        <p id="my-profile-dept" style="margin: 0; color: var(--text-secondary);">🏢 ...</p>
+                    </div>
+                    <div style="margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 10px; align-items: flex-end;">
+                        <div id="my-profile-role-badge" class="emp-role" style="display: inline-block; padding: 6px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--primary-glow); color: #d8b4fe;">...</div>
+                        <button id="view-full-profile-btn" class="btn secondary-btn" style="padding: 6px 12px; font-size: 0.85rem; width: auto;">View Full Profile</button>
+                    </div>
+                </div>
+
+
+
+                <div class="employee-columns">
+                    <!-- Middle: Apply Leave Request Form was moved to Modal -->
+                    <div class="column-middle" style="display: none;">
+                        <!-- Leave counter removed per request -->
+                    </div>
+
+                    <!-- Left Column: Terminal and Holidays -->
+                    <div class="employee-left-column" style="display: flex; flex-direction: column; gap: 20px;">
+                        
+                        <!-- Personal Terminal Control -->
+                        <div class="glass-card checkin-action-card" style="margin: 0;">
+                            <div class="card-header" style="padding: 0; width: 100%;">
+                                <h3>Work Terminal</h3>
+                            </div>
+                            <div class="checkin-status-box">
+                                <div class="status-indicator">
+                                    <span class="status-pulse-dot" id="user-status-dot"></span>
+                                    <span class="status-label" id="user-status-text">OFF DUTY</span>
+                                </div>
+                                <div class="work-timer" id="work-timer">00:00:00</div>
+                            </div>
+                            <div class="action-btn-container">
+                                <button id="checkin-btn" class="btn checkin-btn">Check In</button>
+                                <button id="checkout-btn" class="btn checkout-btn hidden">Check Out</button>
+                            </div>
+                            <div class="terminal-location-info" id="terminal-location">📍 Initializing GPS...</div>
+                        </div>
+                        
+                        <!-- Upcoming Holidays Panel -->
+                        <div class="glass-card" style="margin: 0;">
+                            <div class="card-header">
+                                <h3>Upcoming Holidays</h3>
+                            </div>
+                            <div class="holidays-list" id="emp-holidays-container" style="max-height: 250px; overflow-y: auto;">
+                                <div class="loading">Loading holidays...</div>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+
+                    <!-- Middle: Apply Leave Request Form was moved to Modal -->                    <!-- Right: History Columns -->
+                    <div class="employee-right-column">
+                        
+                        <!-- Personal Leaves History -->
+                        <div class="my-leaves-card glass-card">
+                            <div class="card-header">
+                                <h3>My Leave Status</h3>
+                            </div>
+                            <div class="my-leaves-list" id="my-leaves-container">
+                                <div class="loading">Loading requests...</div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Attendance History -->
+                        <div class="my-attendance-card glass-card">
+                            <div class="card-header">
+                                <h3>My Attendance History</h3>
+                            </div>
+                            <div class="my-attendance-list" id="my-attendance-container">
+                                <div class="loading">Loading logs...</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ========== COMPANY DIRECTORY VIEW ========== -->
+            <div id="directory-grid" class="dashboard-grid page-view hidden" style="padding: 20px; overflow-y: auto; flex: 1; min-height: 0;">
+                <div class="directory-container glass-card" style="padding: 30px; width: 100%; max-width: 1200px; margin: 0 auto; min-height: min-content;">
+                    <div style="margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <h2 style="font-size: 2rem; color: var(--text-primary); margin-bottom: 8px;">Company Directory</h2>
+                            <p style="color: var(--text-secondary);">Employee details pulled from tblUsersRegistration on the company SQL server.</p>
+                        </div>
+                        <div class="search-bar" style="padding: 0; width: 100%; max-width: 350px; margin-bottom: 0;">
+                            <input type="text" id="directory-search" placeholder="Search employees..." style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color);" />
+                        </div>
+                    </div>
+                    <div id="directory-loading" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                        <div style="font-size: 2rem; margin-bottom: 10px; animation: pulse 2s infinite;">🔄</div>
+                        Loading employees...
+                    </div>
+                    <div id="directory-error" class="error-msg hidden" style="padding: 20px; text-align: center; border-radius: 12px; background: var(--red-glow); color: #fca5a5; border: 1px solid var(--red);"></div>
+                    <div class="directory-cards-grid" id="directory-cards-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                        <!-- Cards injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== AUDIT LOG VIEW (ADMIN ONLY) ========== -->
+            <div id="audit-grid" class="dashboard-grid page-view hidden" style="padding: 20px; overflow-y: auto; flex: 1; min-height: 0;">
+                <div class="glass-card" style="padding: 30px; width: 100%; max-width: 1200px; margin: 0 auto;">
+                    <div class="card-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <h2 style="font-size: 2rem; color: var(--text-primary); margin-bottom: 8px;">Company Leave Audit Trail</h2>
+                            <p style="color: var(--text-secondary);">Comprehensive history of all employee leaves and approval actions.</p>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; width: 100%; max-width: 700px;">
+                            <div class="search-bar" style="padding: 0; flex: 2; min-width: 180px; margin-bottom: 0;">
+                                <input type="text" id="leave-audit-search" placeholder="Search employee..." style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color);" />
+                            </div>
+                            <select id="leave-audit-status-filter" class="form-control" style="flex: 1; min-width: 120px; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white;">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                            <select id="leave-audit-type-filter" class="form-control" style="flex: 1; min-width: 150px; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white;">
+                                <option value="">All Leave Types</option>
+                                <option value="Annual Leave">Annual Leave</option>
+                                <option value="Sick Leave">Sick Leave</option>
+                                <option value="Maternity/Paternity Leave">Maternity/Paternity Leave</option>
+                                <option value="Unpaid Leave">Unpaid Leave</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <button id="refresh-audit-btn" class="btn secondary-btn" style="width: auto; padding: 10px 15px;">Refresh Data</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 12px; color: var(--text-secondary);">Employee</th>
+                                    <th style="padding: 12px; color: var(--text-secondary);">Type</th>
+                                    <th style="padding: 12px; color: var(--text-secondary);">Dates</th>
+                                    <th style="padding: 12px; color: var(--text-secondary);">Status</th>
+                                    <th style="padding: 12px; color: var(--text-secondary);">Actioned By</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-table-body">
+                                <tr><td colspan="5" class="loading" style="padding: 20px; text-align: center;">Loading audit logs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- ========== NOTIFICATIONS VIEW ========== -->
+            <div id="notifications-grid" class="dashboard-grid page-view hidden" style="padding: 20px; overflow-y: auto; flex: 1; min-height: 0;">
+                <div class="glass-card" style="padding: 30px; width: 100%; max-width: 800px; margin: 0 auto;">
+                    <div class="card-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px;">
+                        <h2 style="font-size: 2rem; color: var(--text-primary); margin-bottom: 8px;">Notifications</h2>
+                        <p style="color: var(--text-secondary);">Your recent alerts and system messages.</p>
+                        <button class="btn secondary-btn" onclick="loadNotifications()" style="margin-top: 10px;">Refresh</button>
+                    </div>
+                    <div id="admin-send-notification-panel" style="display: none; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px;">
+                        <h3 style="margin-bottom: 15px;">Send a Broadcast</h3>
+                        <div class="notification-form" style="display: flex; flex-direction: column; gap: 15px;">
+                            <div class="input-group" style="margin-bottom: 0;">
+                                <label>Recipient</label>
+                                <div style="display: flex; gap: 15px; margin-top: 5px;">
+                                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 0.85rem; color: var(--text-primary); font-weight: normal;">
+                                        <input type="radio" name="notifRecipient" value="all" checked onchange="toggleNotifRecipient()"> All Employees
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 0.85rem; color: var(--text-primary); font-weight: normal;">
+                                        <input type="radio" name="notifRecipient" value="specific" onchange="toggleNotifRecipient()"> Specific Person
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="input-group hidden" id="notif-specific-user-group" style="margin-bottom: 0;">
+                                <label>Select Employee</label>
+                                <select id="notif-employee-select" class="form-control">
+                                    <!-- populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="input-group" style="margin-bottom: 0;">
+                                <label>Title</label>
+                                <input type="text" id="notif-title" class="form-control" placeholder="Notification Title">
+                            </div>
+                            <div class="input-group" style="margin-bottom: 0;">
+                                <label>Message</label>
+                                <textarea id="notif-message" class="form-control" rows="3" placeholder="Notification Message"></textarea>
+                            </div>
+                            <button id="btn-send-notification" class="btn primary-btn w-100" onclick="sendAdminNotification()">Send Notification</button>
+                        </div>
+                    </div>
+
+                    <div id="notifications-list-container" style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                            <div class="loading">Loading notifications...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                </main> <!-- END main-content -->
+            </div> <!-- END dashboard-body -->
+        </section>
+
+        <!-- ========== ADD EMPLOYEE MODAL (ADMIN ONLY) ========== -->
+        <div id="add-employee-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-card" style="max-height: 90vh; overflow-y: auto; max-width: 800px;">
+                <div class="card-header" style="padding: 0 0 20px 0;">
+                    <h3>Register New Employee</h3>
+                    <button id="close-add-employee-modal-btn" class="close-btn">&times;</button>
+                </div>
+                <form id="add-employee-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-first-name">First Name</label>
+                            <input type="text" id="new-emp-first-name" required />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-last-name">Last Name</label>
+                            <input type="text" id="new-emp-last-name" required />
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="new-emp-email">Email</label>
+                        <input type="email" id="new-emp-email" placeholder="you@company.com" required />
+                    </div>
+                    <div class="input-group">
+                        <label for="new-emp-password">Temporary Password</label>
+                        <input type="password" id="new-emp-password" placeholder="••••••••" required />
+                    </div>
+                                        <h4 style="margin: 15px 0 5px 0; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">Extended Details</h4>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-EmployeeCode">Employee Code</label>
+                            <input type="text" id="new-emp-EmployeeCode" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-OfficerFullName">Officer Full Name</label>
+                            <input type="text" id="new-emp-OfficerFullName" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-Designation">Designation</label>
+                            <input type="text" id="new-emp-Designation" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-RoleId">Role ID</label>
+                            <input type="number" id="new-emp-RoleId" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-DepartmentName">Department Name</label>
+                            <input type="text" id="new-emp-DepartmentName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-SectionName">Section Name</label>
+                            <input type="text" id="new-emp-SectionName" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-ManagerName">Manager Name</label>
+                            <input type="text" id="new-emp-ManagerName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-ManagerId">Manager ID</label>
+                            <input type="number" id="new-emp-ManagerId" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-MobileNumber">Mobile Number</label>
+                            <input type="text" id="new-emp-MobileNumber" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-Fax">Fax</label>
+                            <input type="text" id="new-emp-Fax" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group" style="width: 100%;">
+                            <label for="new-emp-BranchSelect">Branch</label>
+                            <select id="new-emp-BranchSelect" style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white;">
+                                <option value="">No Branch / Select Branch</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-CompanyId">Company ID</label>
+                            <input type="number" id="new-emp-CompanyId" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-DOJ">Date of Joining (DOJ)</label>
+                            <input type="date" id="new-emp-DOJ" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-DOB">Date of Birth (DOB)</label>
+                            <input type="date" id="new-emp-DOB" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-Address1">Address 1</label>
+                            <input type="text" id="new-emp-Address1" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-Address2">Address 2</label>
+                            <input type="text" id="new-emp-Address2" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-MobileNumber2">Mobile Number 2</label>
+                            <input type="text" id="new-emp-MobileNumber2" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-FatherName">Father Name</label>
+                            <input type="text" id="new-emp-FatherName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-MotherName">Mother Name</label>
+                            <input type="text" id="new-emp-MotherName" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-KeyResponsibilities">Key Responsibilities</label>
+                            <input type="text" id="new-emp-KeyResponsibilities" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-AadhaarPath">Aadhaar Document</label>
+                            <input type="file" id="new-emp-AadhaarPath" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-AadhaarName">Aadhaar Name</label>
+                            <input type="text" id="new-emp-AadhaarName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-PanPath">PAN Document</label>
+                            <input type="file" id="new-emp-PanPath" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-PanName">Pan Name</label>
+                            <input type="text" id="new-emp-PanName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-ResumePath">Resume</label>
+                            <input type="file" id="new-emp-ResumePath" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-ResumeName">Resume Name</label>
+                            <input type="text" id="new-emp-ResumeName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-TenthMarksheetPath">10th Marksheet</label>
+                            <input type="file" id="new-emp-TenthMarksheetPath" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-TenthMarksheetName">10th Marksheet Name</label>
+                            <input type="text" id="new-emp-TenthMarksheetName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-TwelfthMarksheetPath">12th Marksheet</label>
+                            <input type="file" id="new-emp-TwelfthMarksheetPath" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-TwelfthMarksheetName">12th Marksheet Name</label>
+                            <input type="text" id="new-emp-TwelfthMarksheetName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-GraduationMarksheetPath">Graduation Marksheet</label>
+                            <input type="file" id="new-emp-GraduationMarksheetPath" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-GraduationMarksheetName">Graduation Marksheet Name</label>
+                            <input type="text" id="new-emp-GraduationMarksheetName" />
+                        </div>
+                        <div class="input-group">
+                            <label for="new-emp-AdditionalCertificatePath">Additional Certificate</label>
+                            <input type="file" id="new-emp-AdditionalCertificatePath" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="new-emp-AdditionalCertificateNames">Additional Certificate Names</label>
+                            <input type="text" id="new-emp-AdditionalCertificateNames" />
+                        </div>
+                    </div>
+                    <p id="add-employee-error" class="error-msg hidden"></p>
+                    <button type="submit" class="btn primary-btn btn-glow">Create Account</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== RFID SCAN MODAL ========== -->
+        <div id="rfid-scan-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-card" style="max-height: 90vh; overflow-y: auto; max-width: 800px;" style="max-width: 400px; text-align: center;">
+                <div class="card-header" style="padding: 0 0 10px 0; justify-content: flex-end;">
+                    <button id="close-rfid-modal-btn" class="close-btn">&times;</button>
+                </div>
+                <div id="rfid-employee-details">
+                    <div class="loading">RFID Scanner active... Scan card now.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PROFILE DETAILS MODAL ========== -->
+        <div id="profile-details-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-card" style="max-height: 90vh; overflow-y: auto; max-width: 800px;" style="max-width: 800px; max-height: 80vh; display: flex; flex-direction: column;">
+                <div class="card-header" style="padding: 0 0 20px 0;">
+                    <h3>Personal & Work Information</h3>
+                    <button id="close-profile-modal-btn" class="close-btn">&times;</button>
+                </div>
+                <div id="extended-profile-details" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; font-size: 0.95rem; overflow-y: auto; padding-right: 10px;">
+                    <div class="loading">Loading detailed attributes...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== UNIVERSAL APPLY LEAVE MODAL ========== -->
+        <div id="universal-leave-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-card" style="max-height: 90vh; overflow-y: auto; max-width: 600px; width: 90%;">
+                <div class="card-header" style="padding: 0 0 20px 0;">
+                    <h3>Apply for Leave</h3>
+                    <button id="close-univ-leave-modal-btn" class="close-btn">&times;</button>
+                </div>
+                
+                <div class="leave-balance-cards glass-card" style="margin-bottom: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; justify-content: space-around; text-align: center; background: rgba(0,0,0,0.2); padding: 15px;">
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--green);" id="bal-total">-</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Total Leaves</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--orange);" id="bal-used">-</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Used Leaves</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary);" id="bal-rem">-</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Remaining Leaves</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--danger);" id="bal-pend">-</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Pending Requests</div>
+                    </div>
+                </div>
+
+                <form id="leave-form" class="leave-form">
+                    <div class="input-group">
+                        <label for="leave-type">Type of Leave</label>
+                        <select id="leave-type" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white;">
+                            <option value="Annual Leave">Annual Leave</option>
+                            <option value="Sick Leave">Sick Leave</option>
+                            <option value="Maternity/Paternity Leave">Maternity/Paternity Leave</option>
+                            <option value="Unpaid Leave">Unpaid Leave</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row" style="display: flex; gap: 15px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label for="leave-start">Start Date</label>
+                            <input type="date" id="leave-start" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white;" />
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label for="leave-end">End Date</label>
+                            <input type="date" id="leave-end" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white;" />
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="leave-reason">Reason for Absence</label>
+                        <textarea id="leave-reason" rows="3" placeholder="Explain your absence..." required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white; resize: vertical;"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="leave-attachment">Attachment (Doc/Photo)</label>
+                        <input type="file" id="leave-attachment" style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white;" />
+                    </div>
+                    <p id="leave-success" class="success-msg hidden">Leave application submitted successfully!</p>
+                    <p id="leave-error" class="error-msg hidden"></p>
+                    <button type="submit" class="btn primary-btn btn-glow" style="width: 100%; margin-top: 10px;">Submit Leave Request</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== EXTERNAL LIBRARIES & CLIENT SCRIPT ========== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/notifications.js?v=2"></script>
+    <script src="app.js?v=11"></script>
+</body>
+</html>

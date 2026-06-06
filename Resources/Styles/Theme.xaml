@@ -1,0 +1,50 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+  <!-- Colors -->
+  <Color x:Key="PrimaryColor">#FF512BD4</Color>
+  <Color x:Key="PrimaryDark">#FF371B9A</Color>
+  <Color x:Key="BackgroundLight">#FFF5F5FF</Color>
+  <Color x:Key="BackgroundDark">#FF1C1C1E</Color>
+  <Color x:Key="SurfaceLight">#FFFFFFFF</Color>
+  <Color x:Key="SurfaceDark">#FF2C2C2E</Color>
+  <Color x:Key="TextPrimary">#FF212121</Color>
+  <Color x:Key="TextOnPrimary">#FFFFFFFF</Color>
+
+  <!-- Dark mode selector -->
+  <AppThemeBinding x:Key="AppBackground" Light="{StaticResource BackgroundLight}" Dark="{StaticResource BackgroundDark}" />
+  <AppThemeBinding x:Key="AppSurface" Light="{StaticResource SurfaceLight}" Dark="{StaticResource SurfaceDark}" />
+  <AppThemeBinding x:Key="AppText" Light="{StaticResource TextPrimary}" Dark="{StaticResource TextOnPrimary}" />
+
+  <!-- Gradients -->
+  <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="{StaticResource PrimaryColor}" Offset="0.0" />
+    <GradientStop Color="{StaticResource PrimaryDark}" Offset="1.0" />
+  </LinearGradientBrush>
+
+  <!-- Glassmorphism style (blur + opacity) -->
+  <Style x:Key="GlassCard" TargetType="Border">
+    <Setter Property="Background" Value="#80FFFFFF" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Margin" Value="12" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="Effect">
+      <Setter.Value>
+        <GraphicsEffectGroup>
+          <BlurEffect Radius="20" />
+        </GraphicsEffectGroup>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Shadow">
+      <Setter.Value>
+        <Shadow Brush="#80000000" Offset="0,4" Radius="10" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Font families -->
+  <OnPlatform x:Key="DefaultFontFamily" x:TypeArguments="x:String">
+    <On Platform="iOS" Value="HelveticaNeue" />
+    <On Platform="Android" Value="sans-serif" />
+    <On Platform="WinUI" Value="Segoe UI" />
+  </OnPlatform>
+</ResourceDictionary>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Citrine.Mobile.MainPage">
+
+    <Grid>
+        <WebView x:Name="MainWebView"
+                 Source="http://192.168.29.36:5050" 
+                 HorizontalOptions="Fill" 
+                 VerticalOptions="Fill"
+                 Navigating="OnNavigating"
+                 Navigated="OnNavigated" />
+
+        <ActivityIndicator x:Name="LoadingIndicator"
+                           IsRunning="True"
+                           Color="#6C5CE7"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           HeightRequest="50"
+                           WidthRequest="50" />
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Citrine.API/Citrine.API.csproj" />
+    <Project Path="src/Citrine.Application/Citrine.Application.csproj" />
+    <Project Path="src/Citrine.Domain/Citrine.Domain.csproj" />
+    <Project Path="src/Citrine.Infrastructure/Citrine.Infrastructure.csproj" />
+    <Project Path="src/Citrine.Mobile/Citrine.Mobile.csproj" />
+    <Project Path="src/Citrine.Shared/Citrine.Shared.csproj" />
+    <Project Path="src/Citrine.Tests/Citrine.Tests.csproj" />
+  </Folder>
+</Solution>

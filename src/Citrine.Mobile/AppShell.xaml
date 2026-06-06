@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Citrine.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Citrine.Mobile.Views"
+    Title="Citrine Portal"
+    FlyoutBehavior="Disabled">
+
+    <!-- Login Landing -->
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage" />
+
+    <!-- Employee Section Tabs -->
+    <TabBar Route="EmployeeHub">
+        <Tab Title="Dashboard">
+            <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}" Route="DashboardPage" />
+        </Tab>
+        <Tab Title="Attendance">
+            <ShellContent ContentTemplate="{DataTemplate views:AttendancePage}" Route="AttendancePage" />
+        </Tab>
+        <Tab Title="Leaves">
+            <ShellContent ContentTemplate="{DataTemplate views:LeavePage}" Route="LeavePage" />
+        </Tab>
+        <Tab Title="Directory">
+            <ShellContent ContentTemplate="{DataTemplate views:EmployeeDirectoryPage}" Route="EmployeeDirectoryPage" />
+        </Tab>
+        <Tab Title="Notifications">
+            <ShellContent ContentTemplate="{DataTemplate views:NotificationsPage}" Route="NotificationsPage" />
+        </Tab>
+    </TabBar>
+
+    <!-- Admin Section Tabs (No Attendance/Leaves needed) -->
+    <TabBar Route="AdminHub">
+        <Tab Title="Management Console">
+            <ShellContent ContentTemplate="{DataTemplate views:AdminDashboardPage}" Route="AdminDashboardPage" />
+        </Tab>
+        <Tab Title="Radar Map">
+            <ShellContent ContentTemplate="{DataTemplate views:LiveTrackingPage}" Route="LiveTrackingPage" />
+        </Tab>
+        <Tab Title="Directory">
+            <ShellContent ContentTemplate="{DataTemplate views:EmployeeDirectoryPage}" Route="AdminDirectoryPage" />
+        </Tab>
+        <Tab Title="Notifications">
+            <ShellContent ContentTemplate="{DataTemplate views:NotificationsPage}" Route="AdminNotificationsPage" />
+        </Tab>
+    </TabBar>
+
+    <!-- Manager Section Tabs -->
+    <TabBar Route="ManagerHub">
+        <Tab Title="Management Console">
+            <ShellContent ContentTemplate="{DataTemplate views:ManagerDashboardPage}" Route="ManagerDashboardPage" />
+        </Tab>
+        <Tab Title="Attendance">
+            <ShellContent ContentTemplate="{DataTemplate views:AttendancePage}" Route="ManagerAttendancePage" />
+        </Tab>
+        <Tab Title="Leaves">
+            <ShellContent ContentTemplate="{DataTemplate views:LeavePage}" Route="ManagerLeavePage" />
+        </Tab>
+        <Tab Title="Radar Map">
+            <ShellContent ContentTemplate="{DataTemplate views:LiveTrackingPage}" Route="ManagerTrackingPage" />
+        </Tab>
+        <Tab Title="Directory">
+            <ShellContent ContentTemplate="{DataTemplate views:EmployeeDirectoryPage}" Route="ManagerDirectoryPage" />
+        </Tab>
+        <Tab Title="Notifications">
+            <ShellContent ContentTemplate="{DataTemplate views:NotificationsPage}" Route="ManagerNotificationsPage" />
+        </Tab>
+    </TabBar>
+
+</Shell>

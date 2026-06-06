@@ -1,0 +1,17 @@
+using System;
+using System.Data.SqlClient;
+
+var connectionString = "Server=103.174.103.61,5320;Database=ERP;User ID=sa;Password=cQE5@yT8vds#K6y;MultipleActiveResultSets=True;TrustServerCertificate=True;";
+using (var connection = new SqlConnection(connectionString))
+{
+    connection.Open();
+    var command = connection.CreateCommand();
+    command.CommandText = "SELECT DISTINCT RoleId, Username FROM tblUsersRegistration";
+    using (var reader = command.ExecuteReader())
+    {
+        while (reader.Read())
+        {
+            Console.WriteLine($"{reader.GetValue(0)} - {reader.GetString(1)}");
+        }
+    }
+}

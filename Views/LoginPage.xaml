@@ -1,0 +1,12 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Citrine.Maui.Views"
+             x:Class="Citrine.Maui.Views.LoginPage"
+             Background="{StaticResource AppBackground}">
+  <StackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+    <Label Text="Welcome" FontSize="Large" TextColor="{StaticResource AppText}" HorizontalOptions="Center" />
+    <Entry Placeholder="Username" Text="{Binding Username}" FontFamily="{StaticResource DefaultFontFamily}" />
+    <Entry Placeholder="Password" IsPassword="True" Text="{Binding Password}" FontFamily="{StaticResource DefaultFontFamily}" />
+    <Button Text="Login" Command="{Binding LoginCommand}" Background="{StaticResource PrimaryGradient}" TextColor="White" CornerRadius="8" />
+  </StackLayout>
+</ContentPage>

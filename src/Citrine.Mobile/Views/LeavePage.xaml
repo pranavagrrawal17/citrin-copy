@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Citrine.Mobile.ViewModels"
+             xmlns:models="clr-namespace:Citrine.Shared.Models;assembly=Citrine.Shared"
+             x:Class="Citrine.Mobile.Views.LeavePage"
+             Title="Leave Manager"
+             BackgroundColor="#12121A">
+
+    <ContentPage.Content>
+        <RefreshView Command="{Binding LoadLeavesCommand}" IsRefreshing="{Binding IsBusy}">
+            <ScrollView Padding="20">
+                <VerticalStackLayout Spacing="24">
+                    
+                    <!-- Title -->
+                    <VerticalStackLayout Spacing="4" Margin="0,5,0,0">
+                        <Label Text="VACATION &amp; BREAK MANAGER" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+                        <Label Text="Request Leave" TextColor="#FFFFFF" FontSize="22" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <!-- Leave Balances -->
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                        <!-- Total -->
+                        <Border Grid.Column="0" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="10" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                                <Label Text="Total" TextColor="#A4B0BE" FontSize="11" HorizontalOptions="Center" />
+                                <Label Text="{Binding TotalLeaves}" TextColor="#FFFFFF" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <!-- Used -->
+                        <Border Grid.Column="1" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="10" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                                <Label Text="Used" TextColor="#A4B0BE" FontSize="11" HorizontalOptions="Center" />
+                                <Label Text="{Binding UsedLeaves}" TextColor="#FF6B6B" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <!-- Remaining -->
+                        <Border Grid.Column="2" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="10" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                                <Label Text="Remain" TextColor="#A4B0BE" FontSize="11" HorizontalOptions="Center" />
+                                <Label Text="{Binding RemainingLeaves}" TextColor="#1DD1A1" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <!-- Pending -->
+                        <Border Grid.Column="3" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="10" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                                <Label Text="Pending" TextColor="#A4B0BE" FontSize="11" HorizontalOptions="Center" />
+                                <Label Text="{Binding PendingRequests}" TextColor="#FECA57" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Graphical Leave Calendar -->
+                    <Border StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="20" StrokeShape="RoundRectangle 16">
+                        <VerticalStackLayout Spacing="15">
+                            <Label Text="{Binding CurrentMonthYear}" TextColor="#FFFFFF" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center" />
+                            
+                            <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                                <Label Grid.Column="0" Text="S" TextColor="#A4B0BE" FontSize="12" HorizontalOptions="Center" />
+                                <Label Grid.Column="1" Text="M" TextColor="#A4B0BE" FontSize="12" HorizontalOptions="Center" />
+                                <Label Grid.Column="2" Text="T" TextColor="#A4B0BE" FontSize="12" HorizontalOptions="Center" />
+                                <Label Grid.Column="3" Text="W" TextColor="#A4B0BE" FontSize="12" HorizontalOptions="Center" />
+                                <Label Grid.Column="4" Text="T" TextColor="#A4B0BE" FontSize="12" HorizontalOptions="Center" />
+                                <Label Grid.Column="5" Text="F" TextColor="#A4B0BE" FontSize="12" HorizontalOptions="Center" />
+                                <Label Grid.Column="6" Text="S" TextColor="#A4B0BE" FontSize="12" HorizontalOptions="Center" />
+                            </Grid>
+                            
+                            <FlexLayout BindableLayout.ItemsSource="{Binding CalendarDays}" Wrap="Wrap" JustifyContent="SpaceBetween" AlignContent="Start">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:CalendarDay">
+                                        <Border StrokeThickness="0" BackgroundColor="{Binding BackgroundColor}" HeightRequest="40" WidthRequest="40" StrokeShape="RoundRectangle 20" Margin="0,5">
+                                            <Label Text="{Binding Day}" TextColor="{Binding TextColor}" FontAttributes="{Binding FontAttributes}" HorizontalOptions="Center" VerticalOptions="Center" FontSize="12" />
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+                            <Grid ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="15" HorizontalOptions="Center">
+                                <HorizontalStackLayout Grid.Column="0" Spacing="5"><BoxView Color="#55E6C1" WidthRequest="10" HeightRequest="10" CornerRadius="5"/><Label Text="Approved" TextColor="#A4B0BE" FontSize="10"/></HorizontalStackLayout>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="5"><BoxView Color="#FECA57" WidthRequest="10" HeightRequest="10" CornerRadius="5"/><Label Text="Pending" TextColor="#A4B0BE" FontSize="10"/></HorizontalStackLayout>
+                                <HorizontalStackLayout Grid.Column="2" Spacing="5"><BoxView Color="#FF6B6B" WidthRequest="10" HeightRequest="10" CornerRadius="5"/><Label Text="Rejected" TextColor="#A4B0BE" FontSize="10"/></HorizontalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- New Leave Request Form Card -->
+                    <Border StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="20" StrokeShape="RoundRectangle 16">
+                        <VerticalStackLayout Spacing="16">
+                            <Label Text="APPLY FOR ABSENCE" TextColor="#FFFFFF" FontSize="15" FontAttributes="Bold" />
+
+                            <!-- Leave Type -->
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="LEAVE TYPE" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" />
+                                <Border StrokeThickness="1" Stroke="#2A2A40" BackgroundColor="#12121A" StrokeShape="RoundRectangle 8">
+                                    <Picker ItemsSource="{Binding LeaveTypes}" ItemDisplayBinding="{Binding LeaveName}" SelectedItem="{Binding SelectedLeaveType}" TextColor="#FFFFFF" Title="Select Leave Type" TitleColor="#747D8C" HeightRequest="45" Margin="10,0,10,0" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Date Range -->
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                    <Label Text="START DATE" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" />
+                                    <Border StrokeThickness="1" Stroke="#2A2A40" BackgroundColor="#12121A" StrokeShape="RoundRectangle 8">
+                                        <DatePicker Date="{Binding StartDate}" TextColor="#FFFFFF" Format="d" HeightRequest="45" Margin="5,0,5,0" />
+                                    </Border>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="END DATE" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" />
+                                    <Border StrokeThickness="1" Stroke="#2A2A40" BackgroundColor="#12121A" StrokeShape="RoundRectangle 8">
+                                        <DatePicker Date="{Binding EndDate}" TextColor="#FFFFFF" Format="d" HeightRequest="45" Margin="5,0,5,0" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <!-- Reason -->
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="DETAILED REASON" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" />
+                                <Border StrokeThickness="1" Stroke="#2A2A40" BackgroundColor="#12121A" StrokeShape="RoundRectangle 8" Padding="5">
+                                    <Editor Text="{Binding Reason}" Placeholder="Brief justification..." TextColor="#FFFFFF" PlaceholderColor="#747D8C" HeightRequest="80" AutoSize="TextChanges" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Submit Button -->
+                            <Button Text="SUBMIT REQUEST" Command="{Binding SubmitLeaveCommand}" BackgroundColor="#6C5CE7" TextColor="#FFFFFF" FontAttributes="Bold" CornerRadius="8" HeightRequest="45" Margin="0,5,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Previous Applications Section -->
+                    <Label Text="MY LEAVE REQUESTS" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" Margin="0,5,0,-10" />
+
+                    <CollectionView ItemsSource="{Binding MyLeaves}" EmptyView="You have no previous leave requests.">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:LeaveRequestDto">
+                                <Border StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="15" Margin="0,0,0,10" StrokeShape="RoundRectangle 12">
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                                        
+                                        <!-- Leave Type & Dates -->
+                                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding LeaveType}" TextColor="#FFFFFF" FontSize="14" FontAttributes="Bold" />
+                                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding DateRangeDisplay}" TextColor="#FFEAA7" FontSize="11" />
+                                        
+                                        <!-- Reason -->
+                                        <Label Grid.Row="2" Grid.Column="0" Text="{Binding Reason}" TextColor="#A4B0BE" FontSize="12" Margin="0,2,0,0" />
+
+                                        <!-- Status Badge -->
+                                        <Border Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" StrokeThickness="0" BackgroundColor="#2A2A40" Padding="8,4" StrokeShape="RoundRectangle 6" VerticalOptions="Center" HorizontalOptions="End">
+                                            <Label Text="{Binding Status}" TextColor="#A8A5FF" FontSize="10" FontAttributes="Bold" />
+                                        </Border>
+
+                                        <!-- Cancel Button -->
+                                        <Button Grid.Row="2" Grid.Column="1" Text="Cancel" TextColor="#FF6B6B" BackgroundColor="Transparent" FontSize="12" FontAttributes="Bold" HeightRequest="30" Padding="0" Margin="0" VerticalOptions="Center" HorizontalOptions="End" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:LeaveViewModel}}, Path=CancelLeaveCommand}" CommandParameter="{Binding .}">
+                                            <Button.Triggers>
+                                                <DataTrigger TargetType="Button" Binding="{Binding Status}" Value="Approved">
+                                                    <Setter Property="IsVisible" Value="False" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Button" Binding="{Binding Status}" Value="Rejected">
+                                                    <Setter Property="IsVisible" Value="False" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Button" Binding="{Binding Status}" Value="Cancelled">
+                                                    <Setter Property="IsVisible" Value="False" />
+                                                </DataTrigger>
+                                            </Button.Triggers>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+    </ContentPage.Content>
+</ContentPage>

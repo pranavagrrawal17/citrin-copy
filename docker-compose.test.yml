@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  citrine-api:
+    build:
+      context: .
+      dockerfile: src/Citrine.API/Dockerfile
+    ports:
+      - "5050:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=CitrineDb;User Id=sa;Password=YourSecurePassword123!;TrustServerCertificate=True;
+    depends_on:
+      - sqlserver
+    restart: always
+
+  sqlserver:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    ports:
+      - "1434:1433"
+    environment:
+      - ACCEPT_EULA=1
+      - MSSQL_SA_PASSWORD=YourSecurePassword123!
+    restart: always

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Citrine.Mobile.ViewModels"
+             xmlns:models="clr-namespace:Citrine.Shared.Models;assembly=Citrine.Shared"
+             x:DataType="viewmodels:EmployeeDirectoryViewModel"
+             x:Class="Citrine.Mobile.Views.EmployeeDirectoryPage"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             Title="{Binding Title}">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:IsStringNotNullOrEmptyConverter x:Key="StringIsNotNullOrEmptyConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *">
+        <SearchBar Grid.Row="0" Margin="10,10,10,5"
+                   Placeholder="Search employees..." 
+                   Text="{Binding SearchQuery}" 
+                   SearchCommand="{Binding PerformSearchCommand}"
+                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                   PlaceholderColor="Gray"
+                   BackgroundColor="{AppThemeBinding Light=#EBEBEB, Dark=#2A2A40}"
+                   CancelButtonColor="#007AFF"
+                   HeightRequest="50" />
+
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsRefreshing}" Command="{Binding LoadEmployeesCommand}">
+            <CollectionView ItemsSource="{Binding Employees}" SelectionMode="Single" SelectedItem="{Binding SelectedEmployee}" SelectionChangedCommand="{Binding EmployeeSelectedCommand}">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="No employees found." HorizontalOptions="Center" TextColor="Gray" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:EmployeeDto">
+                    <Border Margin="10,5" Padding="15" StrokeShape="RoundRectangle 10" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2C2C2C}">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.1" />
+                        </Border.Shadow>
+                        <Grid ColumnDefinitions="Auto, *">
+                            <!-- Avatar placeholder -->
+                            <Border Grid.Column="0" WidthRequest="50" HeightRequest="50" StrokeShape="RoundRectangle 25" BackgroundColor="#007AFF" Margin="0,0,15,0">
+                                <Label Text="{Binding FirstName, StringFormat='{0:^1}'}" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+                            </Border>
+                            
+                            <!-- Employee Details -->
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding FirstName, StringFormat='{0} '}" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" FontSize="16" FontAttributes="Bold">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding FirstName}" />
+                                            <Span Text=" " />
+                                            <Span Text="{Binding LastName}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding Email}" TextColor="Gray" FontSize="14" />
+                                <Label Text="{Binding MobileNumber}" TextColor="Gray" FontSize="14" IsVisible="{Binding MobileNumber, Converter={StaticResource StringIsNotNullOrEmptyConverter}}" />
+                                <Label Text="{Binding Designation}" TextColor="#007AFF" FontSize="12" FontAttributes="Italic" IsVisible="{Binding Designation, Converter={StaticResource StringIsNotNullOrEmptyConverter}}" />
+                                <Label Text="{Binding DepartmentName}" TextColor="#007AFF" FontSize="12" />
+                                <Label Text="{Binding Experience}" TextColor="DarkOrange" FontSize="12" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+    </Grid>
+</ContentPage>

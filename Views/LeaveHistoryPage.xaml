@@ -1,0 +1,19 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              xmlns:local="clr-namespace:Citrine.Maui.Views"
+              x:Class="Citrine.Maui.Views.LeaveHistoryPage"
+              Background="{StaticResource AppBackground}">
+  <CollectionView ItemsSource="{Binding LeaveRecords}" Margin="20">
+    <CollectionView.ItemTemplate>
+      <DataTemplate>
+        <Border Style="{StaticResource GlassCard}">
+          <StackLayout Padding="10" Spacing="5">
+            <Label Text="{Binding LeaveType}" FontAttributes="Bold" TextColor="{StaticResource AppText}" />
+            <Label Text="{Binding StartDate} – {Binding EndDate}" TextColor="{StaticResource AppText}" />
+            <Label Text="Status: {Binding Status}" TextColor="{StaticResource AppText}" />
+          </StackLayout>
+        </Border>
+      </DataTemplate>
+    </CollectionView.ItemTemplate>
+  </CollectionView>
+</ContentPage>

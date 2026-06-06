@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Citrine.Mobile.ViewModels"
+             xmlns:models="clr-namespace:Citrine.Shared.Models;assembly=Citrine.Shared"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="Citrine.Mobile.Views.NotificationsPage"
+             x:DataType="vm:NotificationsViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#12121A">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:InvertedBoolConverter x:Key="InverseBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <RefreshView Command="{Binding LoadNotificationsCommand}" IsRefreshing="{Binding IsBusy}">
+            <ScrollView Padding="20">
+                <VerticalStackLayout Spacing="24">
+
+                    <!-- Title -->
+                    <VerticalStackLayout Spacing="4" Margin="0,5,0,0">
+                        <Label Text="SYSTEM ALERTS" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+                        <Label Text="Notifications" TextColor="#FFFFFF" FontSize="22" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+
+                    <!-- Admin Send Broadcast Panel -->
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding IsAdmin}">
+                        <Label Text="BROADCAST MESSAGE" TextColor="#FF7675" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+                        
+                        <Border StrokeThickness="1" Stroke="#2A2A40" BackgroundColor="#1E1E2E" Padding="15" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="12">
+                                <Entry Placeholder="Notification Title" Text="{Binding BroadcastTitle}" TextColor="#FFFFFF" PlaceholderColor="#747D8C" BackgroundColor="#2A2A40" HeightRequest="45" />
+                                <Editor Placeholder="Type message here..." Text="{Binding BroadcastMessage}" TextColor="#FFFFFF" PlaceholderColor="#747D8C" BackgroundColor="#2A2A40" HeightRequest="80" />
+                                <Button Text="Send to All Employees" Command="{Binding SendBroadcastCommand}" BackgroundColor="#FF7675" TextColor="#FFFFFF" FontAttributes="Bold" CornerRadius="8" HeightRequest="45" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Notifications List -->
+                    <CollectionView ItemsSource="{Binding Notifications}" EmptyView="No new notifications.">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:NotificationDto">
+                                <Border StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="15" Margin="0,0,0,10" StrokeShape="RoundRectangle 12">
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+                                        
+                                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontSize="15" FontAttributes="Bold">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsRead}" Value="False">
+                                                    <Setter Property="TextColor" Value="#FFFFFF" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsRead}" Value="True">
+                                                    <Setter Property="TextColor" Value="#747D8C" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding Message}" TextColor="#A4B0BE" FontSize="13" />
+                                        <Label Grid.Row="2" Grid.Column="0" Text="{Binding CreatedAt, StringFormat='{0:MMM dd, yyyy hh:mm tt}'}" TextColor="#747D8C" FontSize="11" />
+                                        
+                                        <!-- Mark Read Button -->
+                                        <Button Grid.Row="0" Grid.Column="1" Grid.RowSpan="3" Text="✓" TextColor="#1DD1A1" BackgroundColor="Transparent" FontSize="20" FontAttributes="Bold" Padding="10" VerticalOptions="Center" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotificationsViewModel}}, Path=MarkAsReadCommand}" CommandParameter="{Binding .}" IsVisible="{Binding IsRead, Converter={StaticResource InverseBoolConverter}}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+    </ContentPage.Content>
+</ContentPage>

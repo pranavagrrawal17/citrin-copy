@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Citrine.Mobile.ViewModels"
+             x:Class="Citrine.Mobile.Views.LoginPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#12121A">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <Grid RowDefinitions="*,Auto" Padding="24" VerticalOptions="CenterAndExpand">
+                
+                <!-- Logo & Branding Header -->
+                <VerticalStackLayout Grid.Row="0" Spacing="16" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,40,0,30">
+                    <!-- Image Logo Branding -->
+                    <Image Source="citrine_logo_text.png" HeightRequest="110" HorizontalOptions="Center" Margin="0,0,0,10" />
+                    <Label Text="Smart Attendance &amp; Workforce Portal" TextColor="#A4B0BE" FontSize="14" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Input & Action Card -->
+                <Border Grid.Row="1" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="24" StrokeShape="RoundRectangle 16" VerticalOptions="End">
+                    <VerticalStackLayout Spacing="18">
+                        <Label Text="Sign In" TextColor="#FFFFFF" FontSize="20" FontAttributes="Bold" Margin="0,0,0,10" />
+
+                        <!-- Email field -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="EMAIL ADDRESS" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" />
+                            <Border StrokeThickness="1" Stroke="#2A2A40" BackgroundColor="#12121A" StrokeShape="RoundRectangle 8">
+                                <Entry Text="{Binding Email}" Placeholder="name@company.com" TextColor="#FFFFFF" PlaceholderColor="#747D8C" Keyboard="Email" HeightRequest="45" Margin="10,0,10,0" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Password field -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="SECRET PASSWORD" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" />
+                            <Border StrokeThickness="1" Stroke="#2A2A40" BackgroundColor="#12121A" StrokeShape="RoundRectangle 8">
+                                <Entry Text="{Binding Password}" IsPassword="True" Placeholder="••••••••" TextColor="#FFFFFF" PlaceholderColor="#747D8C" HeightRequest="45" Margin="10,0,10,0" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Error Message Alert -->
+                        <Label Text="{Binding ErrorMessage}" TextColor="#FF7675" FontSize="13" HorizontalOptions="Center" IsVisible="{Binding HasError}" HorizontalTextAlignment="Center" Margin="0,5,0,5" />
+
+                        <Button Text="AUTHENTICATE" Command="{Binding LoginCommand}" BackgroundColor="#6C5CE7" TextColor="#FFFFFF" FontAttributes="Bold" CornerRadius="8" HeightRequest="48" Margin="0,10,0,0" Visual="Default" />
+                        
+                        <!-- Loading Indicator -->
+                        <ActivityIndicator IsRunning="{Binding IsBusy}" Color="#A8A5FF" HorizontalOptions="Center" HeightRequest="30" />
+                        
+                        <!-- Biometrics Alert Hint -->
+                        <Label Text="Secure authentication via enterprise JWT" TextColor="#747D8C" FontSize="11" HorizontalOptions="Center" Margin="0,10,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

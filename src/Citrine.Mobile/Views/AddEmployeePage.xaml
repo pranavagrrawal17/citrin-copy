@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Citrine.Mobile.ViewModels"
+             x:DataType="viewmodels:AddEmployeeViewModel"
+             x:Class="Citrine.Mobile.Views.AddEmployeePage"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Label Text="New Employee Registration" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <!-- First Name & Last Name Grid -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="First Name" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding FirstName}" Placeholder="John" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Last Name" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding LastName}" Placeholder="Doe" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Employee Code & Mobile -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Emp Code" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding EmployeeCode}" Placeholder="EMP001" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Mobile" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding MobileNumber}" Placeholder="9876543210" Keyboard="Telephone" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Email & Username -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Email Address" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding Email}" Placeholder="employee@citrine.com" Keyboard="Email" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Username" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding Username}" Placeholder="emp_username" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Designation & Department -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Designation" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding Designation}" Placeholder="Developer" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Department" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding DepartmentName}" Placeholder="IT" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Address 1 & 2 -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Address Line 1" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding Address1}" Placeholder="123 Street" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Address Line 2" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding Address2}" Placeholder="Apt / City" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Additional Legacy Information" FontSize="16" FontAttributes="Bold" Margin="0,10,0,0" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Officer Full Name" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding OfficerFullName}" Placeholder="Officer Name" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Section Name" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding SectionName}" Placeholder="Section" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Manager Name" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding ManagerName}" Placeholder="Manager" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Branch Name" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding BranchName}" Placeholder="Branch" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Alt Mobile" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding MobileNumber2}" Placeholder="Alt Mobile" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Fax" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding Fax}" Placeholder="Fax Number" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Father Name" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding FatherName}" Placeholder="Father Name" ReturnType="Next" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Mother Name" TextColor="Gray" FontSize="14" />
+                    <Entry Text="{Binding MotherName}" Placeholder="Mother Name" ReturnType="Next" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Key Responsibilities" TextColor="Gray" FontSize="14" />
+                <Entry Text="{Binding KeyResponsibilities}" Placeholder="Responsibilities" ReturnType="Next" />
+            </VerticalStackLayout>
+
+            <!-- Dates -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Date of Birth" TextColor="Gray" FontSize="14" />
+                    <DatePicker Date="{Binding Dob}" Format="dd-MMM-yyyy" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Date of Joining" TextColor="Gray" FontSize="14" />
+                    <DatePicker Date="{Binding Doj}" Format="dd-MMM-yyyy" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Role Picker -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Role" TextColor="Gray" FontSize="14" />
+                <Picker ItemsSource="{Binding Roles}" ItemDisplayBinding="{Binding RoleName}" SelectedItem="{Binding SelectedRole}" />
+            </VerticalStackLayout>
+
+            <!-- Password -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Temporary Password" TextColor="Gray" FontSize="14" />
+                <Entry Text="{Binding Password}" Placeholder="Enter password" IsPassword="True" ReturnType="Done" />
+            </VerticalStackLayout>
+
+            <!-- Save Button -->
+            <Button Text="Save Employee" 
+                    Command="{Binding SaveEmployeeCommand}"
+                    BackgroundColor="#007AFF" TextColor="White" 
+                    CornerRadius="10" HeightRequest="50" Margin="0,20,0,0">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button" Binding="{Binding IsBusy}" Value="True">
+                        <Setter Property="Text" Value="Saving..." />
+                        <Setter Property="IsEnabled" Value="False" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" Color="#007AFF" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,186 @@
+[
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_fragment_dashboard.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/fragment_dashboard.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_activity_main.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_item_pending_leave.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/item_pending_leave.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_item_tracking.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/item_tracking.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_card_bg.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/card_bg.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_ic_people.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/ic_people.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_ic_launcher_logo.jpg.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/ic_launcher_logo.jpg"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_fragment_directory.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/fragment_directory.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_ic_home.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_activity_splash.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_item_employee.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/item_employee.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/menu_nav_employee.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/menu/nav_employee.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_dot_green.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/dot_green.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_input_bg.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/input_bg.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_item_audit_leave.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/item_audit_leave.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_item_leave.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/item_leave.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_fragment_leave.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/fragment_leave.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/menu_nav_admin.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/menu/nav_admin.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_ic_calendar.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/ic_calendar.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/menu_bottom_nav_menu.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/menu/bottom_nav_menu.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_ic_radar.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/ic_radar.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_circle_purple.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/circle_purple.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_activity_employee_details.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/activity_employee_details.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_fragment_attendance.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/fragment_attendance.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_dialog_apply_leave.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/dialog_apply_leave.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/color_nav_icon_tint.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/color/nav_icon_tint.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_circle_small_purple.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/circle_small_purple.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_ic_check_circle.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/ic_check_circle.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_card_outline_bg.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/card_outline_bg.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_activity_login.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/layout_fragment_admin.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/layout/fragment_admin.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_circle_bg_purple.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/circle_bg_purple.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_status_badge.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/status_badge.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_circle_avatar.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/circle_avatar.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_ic_camera.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/ic_camera.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.citrine.enterprise.app-main-37:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.citrine.enterprise.app-debug-35:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.citrine.enterprise.app-main-37:/mipmap-xxhdpi/ic_launcher.png"
+    }
+]

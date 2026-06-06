@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Citrine.Mobile.ViewModels"
+             xmlns:models="clr-namespace:Citrine.Shared.Models;assembly=Citrine.Shared"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:conv="clr-namespace:Citrine.Mobile.Converters"
+             x:Class="Citrine.Mobile.Views.AdminDashboardPage"
+             Title="Citrine Admin Portal"
+             BackgroundColor="#12121A">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:IntToBoolConverter x:Key="IntToBoolConverter" />
+            <conv:Base64ToImageSourceConverter x:Key="Base64ToImageConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Logout" Command="{Binding LogoutCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Content>
+        <RefreshView Command="{Binding RefreshStatsCommand}" IsRefreshing="{Binding IsBusy}">
+            <ScrollView Padding="20">
+                <VerticalStackLayout Spacing="22">
+                    
+                    <!-- Admin Header -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,5,0,5">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Enterprise Console" TextColor="#A4B0BE" FontSize="12" FontAttributes="Bold" CharacterSpacing="1" />
+                            <Label Text="{Binding AdminName}" TextColor="#FFFFFF" FontSize="22" FontAttributes="Bold" />
+                            <Label Text="Corporate Administrator" TextColor="#FF7675" FontSize="13" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" StrokeThickness="2" Stroke="#FF7675" BackgroundColor="#2A2A40" WidthRequest="55" HeightRequest="55" StrokeShape="RoundRectangle 27.5">
+                            <Label Text="AD" TextColor="#FFFFFF" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Real-Time Metrics Grid -->
+                    <Label Text="TEAM TODAY'S METRICS" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+                    
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12">
+                        <!-- Present Panel -->
+                        <Border Grid.Row="0" Grid.Column="0" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="15" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="💼 Present" TextColor="#55E6C1" FontSize="13" FontAttributes="Bold" />
+                                <Label Text="{Binding Stats.PresentToday, FallbackValue='0'}" TextColor="#FFFFFF" FontSize="26" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- On Leave Panel -->
+                        <Border Grid.Row="0" Grid.Column="1" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="15" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="🌴 On Leave" TextColor="#A8A5FF" FontSize="13" FontAttributes="Bold" />
+                                <Label Text="{Binding Stats.OnLeaveToday, FallbackValue='0'}" TextColor="#FFFFFF" FontSize="26" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Late Panel -->
+                        <Border Grid.Row="1" Grid.Column="0" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="15" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="⏰ Late / Delayed" TextColor="#FFEAA7" FontSize="13" FontAttributes="Bold" />
+                                <Label Text="{Binding Stats.LateToday, FallbackValue='0'}" TextColor="#FFFFFF" FontSize="26" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Absent Panel -->
+                        <Border Grid.Row="1" Grid.Column="1" StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="15" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="❌ Absent" TextColor="#FF7675" FontSize="13" FontAttributes="Bold" />
+                                <Label Text="{Binding Stats.AbsentToday, FallbackValue='0'}" TextColor="#FFFFFF" FontSize="26" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- People On Leave List -->
+                    <VerticalStackLayout Spacing="8" Margin="0,15,0,15" IsVisible="{Binding Stats.EmployeesOnLeaveList.Count, Converter={StaticResource IntToBoolConverter}}">
+                        <Label Text="CURRENTLY ON LEAVE" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+                        <CollectionView ItemsSource="{Binding Stats.EmployeesOnLeaveList}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border StrokeThickness="0" BackgroundColor="#2A2A40" Padding="12" Margin="0,0,0,8" StrokeShape="RoundRectangle 8">
+                                        <Label Text="{Binding .}" TextColor="#A8A5FF" FontSize="14" FontAttributes="Bold" />
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <!-- Today's Attendance Log -->
+                    <VerticalStackLayout Spacing="8" Margin="0,5,0,15" IsVisible="{Binding TodayAttendances.Count, Converter={StaticResource IntToBoolConverter}}">
+                        <Label Text="TODAY'S ATTENDANCE LOG" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+                        <CollectionView ItemsSource="{Binding TodayAttendances}" EmptyView="No check-ins yet today.">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:AttendanceRecordDto">
+                                    <Border StrokeThickness="0" BackgroundColor="#2A2A40" Padding="12" Margin="0,0,0,8" StrokeShape="RoundRectangle 8">
+                                        <Grid ColumnDefinitions="50,*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12">
+                                            <!-- Selfie Image -->
+                                            <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" StrokeThickness="1" Stroke="#A4B0BE" StrokeShape="RoundRectangle 25" HeightRequest="50" WidthRequest="50">
+                                                <Image Source="{Binding CheckInSelfieUrl, Converter={StaticResource Base64ToImageConverter}}" Aspect="AspectFill" HeightRequest="50" WidthRequest="50" />
+                                            </Border>
+                                            
+                                            <!-- Employee Info -->
+                                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding EmployeeName}" TextColor="#FFFFFF" FontSize="14" FontAttributes="Bold" VerticalOptions="End" />
+                                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Status}" TextColor="#A8A5FF" FontSize="12" VerticalOptions="Start" />
+                                            
+                                            <!-- Times -->
+                                            <VerticalStackLayout Grid.Row="0" Grid.Column="2" Grid.RowSpan="2" HorizontalOptions="End" Spacing="2" VerticalOptions="Center">
+                                                <Label Text="{Binding CheckInTime, StringFormat='In: {0:hh:mm tt}'}" TextColor="#A4B0BE" FontSize="11" HorizontalOptions="End" />
+                                                <Label Text="{Binding CheckOutTime, StringFormat='Out: {0:hh:mm tt}'}" TextColor="#A4B0BE" FontSize="11" HorizontalOptions="End" />
+                                            </VerticalStackLayout>
+                                            
+                                            <!-- Location / Map Link -->
+                                            <VerticalStackLayout Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                                                <Label Text="{Binding CoordinatesDisplay}" TextColor="#FFEAA7" FontSize="11" FontAttributes="Bold" />
+                                                <Label Text="{Binding CheckInAddress}" TextColor="#747D8C" FontSize="11" />
+                                                <Button Text="OPEN IN GOOGLE MAPS" FontSize="10" Padding="0" HeightRequest="25" Margin="0,5,0,0" BackgroundColor="Transparent" TextColor="#55E6C1" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminDashboardViewModel}}, Path=OpenMapCommand}" CommandParameter="{Binding CoordinatesDisplay}" HorizontalOptions="Start" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <!-- Real-Time GPS Tracking Dashboard shortcut -->
+                    <Border StrokeThickness="1" Stroke="#FF7675" BackgroundColor="#1E1E2E" Padding="18" StrokeShape="RoundRectangle 14">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnNavigateToTracking" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="LIVE GEOLOCATION" TextColor="#FF7675" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" />
+                                <Label Text="Live Operations Map" TextColor="#FFFFFF" FontSize="16" FontAttributes="Bold" />
+                                <Label Text="Watch employees currently on field in real-time." TextColor="#A4B0BE" FontSize="12" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="📡" FontSize="36" VerticalOptions="Center" HorizontalOptions="End" />
+                        </Grid>
+                    </Border>
+
+                    <Button Text="Add New Employee" 
+                            Command="{Binding NavigateToAddEmployeeCommand}"
+                            BackgroundColor="#FF9500" 
+                            TextColor="White" 
+                            FontAttributes="Bold"
+                            CornerRadius="8" 
+                            HeightRequest="45" 
+                            Margin="0,10,0,0"/>
+
+                    <!-- Pending Leave Requests Panel -->
+                    <Label Text="TEAM PENDING LEAVE APPROVALS" TextColor="#A4B0BE" FontSize="11" FontAttributes="Bold" CharacterSpacing="1" Margin="0,8,0,-8" />
+
+                    <CollectionView ItemsSource="{Binding PendingLeaves}" EmptyView="All leave applications processed! No pending items.">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:LeaveRequestDto">
+                                <Border StrokeThickness="0" BackgroundColor="#1E1E2E" Padding="16" Margin="0,0,0,12" StrokeShape="RoundRectangle 12">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Grid.Column="0" Text="{Binding EmployeeName}" TextColor="#FFFFFF" FontSize="16" FontAttributes="Bold" />
+                                            <Border Grid.Column="1" StrokeThickness="0" BackgroundColor="#2A2A40" Padding="8,4" StrokeShape="RoundRectangle 6">
+                                                <Label Text="{Binding LeaveType}" TextColor="#A8A5FF" FontSize="10" FontAttributes="Bold" />
+                                            </Border>
+                                        </Grid>
+
+                                        <Label Text="{Binding Reason}" TextColor="#A4B0BE" FontSize="13" />
+                                        
+                                        <Label Text="{Binding DateRangeDisplay}" TextColor="#FFEAA7" FontSize="12" FontAttributes="Italic" />
+
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,6,0,0">
+                                            <!-- Approve -->
+                                            <Button Grid.Column="0" Text="APPROVE" Command="{Binding BindingContext.ApproveLeaveCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}" BackgroundColor="#55E6C1" TextColor="#12121A" FontAttributes="Bold" FontSize="12" CornerRadius="6" HeightRequest="38" />
+                                            
+                                            <!-- Reject -->
+                                            <Button Grid.Column="1" Text="REJECT" Command="{Binding BindingContext.RejectLeaveCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding .}" BackgroundColor="#FF7675" TextColor="#FFFFFF" FontAttributes="Bold" FontSize="12" CornerRadius="6" HeightRequest="38" />
+                                        </Grid>
+                                        <Button Text="Send Notification" Command="{Binding SendNotificationAsync}" BackgroundColor="#FF9500" TextColor="White" FontAttributes="Bold" CornerRadius="8" HeightRequest="45" Margin="0,10,0,0"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+    </ContentPage.Content>
+</ContentPage>

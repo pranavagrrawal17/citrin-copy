@@ -1,0 +1,16 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Citrine.Maui.Views"
+             x:Class="Citrine.Maui.Views.ApplyLeavePage"
+             Background="{StaticResource AppBackground}">
+  <ScrollView>
+    <StackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+      <Label Text="Apply Leave" FontSize="Large" TextColor="{StaticResource AppText}" HorizontalOptions="Center" />
+      <Picker Title="Leave Type" ItemsSource="{Binding LeaveTypes}" SelectedItem="{Binding SelectedLeaveType}" />
+      <DatePicker Date="{Binding StartDate}" MinimumDate="{x:Static System:DateTime.Today}" />
+      <DatePicker Date="{Binding EndDate}" MinimumDate="{Binding StartDate}" />
+      <Editor Placeholder="Reason" Text="{Binding Reason}" HeightRequest="100" />
+      <Button Text="Submit" Command="{Binding ApplyLeaveCommand}" Background="{StaticResource PrimaryGradient}" TextColor="White" CornerRadius="8" />
+    </StackLayout>
+  </ScrollView>
+</ContentPage>

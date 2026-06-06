@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#000000</color>
+    <color name="card_bg">#1E1E2E</color>
+    <color name="card_border">#2A2A40</color>
+    <color name="dark_bg">#12121A</color>
+    <color name="green_accent">#55E6C1</color>
+    <color name="nav_active">#6C5CE7</color>
+    <color name="nav_inactive">#747D8C</color>
+    <color name="orange_accent">#FFEAA7</color>
+    <color name="purple_light">#A8A5FF</color>
+    <color name="purple_primary">#6C5CE7</color>
+    <color name="red_accent">#FF7675</color>
+    <color name="text_muted">#747D8C</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A4B0BE</color>
+    <color name="white">#FFFFFF</color>
+    <string name="app_name">Citrine</string>
+    <style name="Theme.CitrineApp" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/purple_primary</item>
+        <item name="colorPrimaryVariant">@color/purple_light</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/purple_light</item>
+        <item name="colorOnSecondary">@color/dark_bg</item>
+        <item name="android:colorBackground">@color/dark_bg</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+    <style name="Theme.CitrineApp.NoActionBar" parent="Theme.CitrineApp">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+    </style>
+    <style name="Theme.CitrineApp.Splash" parent="Theme.CitrineApp">
+        <item name="android:windowFullscreen">false</item>
+    </style>
+</resources>

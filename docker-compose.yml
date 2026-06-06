@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  citrine-api:
+    build:
+      context: .
+      dockerfile: src/Citrine.API/Dockerfile
+    ports:
+      - "5055:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # We override the connection string here to point to the Windows PC's native SQL Server
+      - "ConnectionStrings__DefaultConnection=Server=103.174.103.61,5320;Database=ERP;Persist Security Info=True;User ID=sa;Password=cQE5@yT8vds#K6y;MultipleActiveResultSets=True;TrustServerCertificate=True;"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always

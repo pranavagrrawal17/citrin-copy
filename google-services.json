@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "641630688274",
+    "project_id": "citrine-enterprise",
+    "storage_bucket": "citrine-enterprise.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:641630688274:android:47cfedf726c1a0be84f4cb",
+        "android_client_info": {
+          "package_name": "com.citrine.enterprise"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOOeC9BOOtUgS0-LpiRUpv1TXLqJH9lWI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

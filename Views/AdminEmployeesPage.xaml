@@ -1,0 +1,27 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Citrine.Maui.Views"
+             x:Class="Citrine.Maui.Views.AdminEmployeesPage"
+             Background="{StaticResource AppBackground}">
+  <StackLayout Padding="30" Spacing="20">
+    <Label Text="Employee Management" FontSize="Large" TextColor="{StaticResource AppText}" HorizontalOptions="Center" />
+    <Button Text="Add Employee" Command="{Binding AddEmployeeCommand}" Background="{StaticResource PrimaryGradient}" TextColor="White" CornerRadius="8" />
+    <CollectionView ItemsSource="{Binding Employees}" SelectionMode="None">
+      <CollectionView.ItemTemplate>
+        <DataTemplate>
+          <Border Style="{StaticResource GlassCard}">
+            <StackLayout Orientation="Horizontal" Spacing="10" VerticalOptions="Center">
+              <Image Source="{Binding ProfileImagePath}" WidthRequest="50" HeightRequest="50" Aspect="AspectFill" />
+              <StackLayout>
+                <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="{StaticResource AppText}" />
+                <Label Text="{Binding Email}" FontSize="Small" TextColor="{StaticResource AppText}" />
+              </StackLayout>
+              <Button Text="Edit" Command="{Binding Source={RelativeSource AncestorType={x:Type local:AdminEmployeesPage}}, Path=BindingContext.EditEmployeeCommand}" CommandParameter="{Binding .}" BackgroundColor="Transparent" TextColor="{StaticResource PrimaryColor}" />
+              <Button Text="Delete" Command="{Binding Source={RelativeSource AncestorType={x:Type local:AdminEmployeesPage}}, Path=BindingContext.DeleteEmployeeCommand}" CommandParameter="{Binding .}" BackgroundColor="Transparent" TextColor="Red" />
+            </StackLayout>
+          </Border>
+        </DataTemplate>
+      </CollectionView.ItemTemplate>
+    </CollectionView>
+  </StackLayout>
+</ContentPage>
